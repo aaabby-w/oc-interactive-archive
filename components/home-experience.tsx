@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { FeaturedDepth } from "./featured-depth";
+import type { CharacterMedia } from "@/content/characters/types";
 import { siteCopy } from "@/content/site";
 
 const heroImage = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/conservatory.webp`;
@@ -14,6 +16,7 @@ type HomeExperienceProps = {
   characterNameZh: string;
   characterNameEn?: string;
   characterSummary: string;
+  featuredFigure?: CharacterMedia["featuredFigure"];
   characterArtwork?: string;
   characterArtworkAlt?: string;
 };
@@ -23,6 +26,7 @@ export function HomeExperience({
   characterNameZh,
   characterNameEn,
   characterSummary,
+  featuredFigure,
   characterArtwork,
   characterArtworkAlt,
 }: HomeExperienceProps) {
@@ -132,7 +136,11 @@ export function HomeExperience({
         <div className="chapter-watermark" aria-hidden="true">
           01
         </div>
-        <div className="chapter-art-window" data-reveal data-tilt-card>
+        {featuredFigure ? (
+          <FeaturedDepth src={basePath + featuredFigure.src} alt={featuredFigure.alt}
+            mask={featuredFigure.mask ? basePath + featuredFigure.mask : undefined} />
+        ) : (
+        <div className="chapter-art-window" data-reveal>
           <Image
             src={featuredArtwork}
             alt={characterArtworkAlt ?? ""}
@@ -142,6 +150,7 @@ export function HomeExperience({
           />
           {!characterArtwork ? <span className="chapter-art-label">{siteCopy.home.futureCharacterArt}</span> : null}
         </div>
+        )}
         <div className="chapter-copy" data-reveal>
           <p className="section-index">01 / FEATURED CHARACTER</p>
           <h2>{characterNameZh}</h2>

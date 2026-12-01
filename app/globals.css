@@ -3098,6 +3098,54 @@ html.theme-changing .theme-icon {
   will-change: transform;
 }
 
+.featured-depth {
+  --dx: 0;
+  --dy: 0;
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: clamp(360px, 70svh, 720px);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+
+.featured-depth-orbit {
+  position: absolute;
+  inset: 15% 9%;
+  border: 1px solid var(--hairline);
+  border-radius: 50%;
+  background: radial-gradient(ellipse, color-mix(in srgb, var(--mist) 11%, transparent), transparent 70%);
+  transform: rotate(-18deg) translate(calc(-4px * var(--dx)), calc(-3px * var(--dy)));
+  transition: transform 220ms ease-out;
+}
+
+.featured-depth-subject {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  filter: drop-shadow(calc(3px - 19px * var(--dx)) calc(12px - 13px * var(--dy)) 6px rgb(32 43 45 / 28%));
+  transform: perspective(1000px) rotateY(calc(4deg * var(--dx))) rotateX(calc(-3deg * var(--dy))) translate(calc(5px * var(--dx)), calc(3px * var(--dy)));
+  transition: transform 200ms ease-out, filter 220ms ease-out;
+}
+
+.featured-depth-subject img {
+  width: min(100%, 51.6svh);
+  height: auto;
+  max-height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  mask-image: var(--figure-mask, none);
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  mask-position: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .featured-depth-subject, .featured-depth-orbit { transform: none; transition: none; }
+  .featured-depth-subject { filter: drop-shadow(3px 12px 6px rgb(32 43 45 / 28%)); }
+}
+
 .chapter-art-window {
   position: relative;
   z-index: 2;

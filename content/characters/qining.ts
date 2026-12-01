@@ -17,6 +17,11 @@ export const qining: Character = {
     heroName: { zh: "冬七宁", en: "QI_NING D." },
   },
   media: {
+    featuredFigure: {
+      src: "/images/characters/qining/qining-full-body.png",
+      mask: "/images/characters/qining/figure-mask.png",
+      alt: "冬七宁抱着一只白猫，浅金色长发和围巾垂在肩后。",
+    },
     portrait: "/images/characters/qining/qining-portrait-wide.jpg",
     portraitAlt: "冬七宁在雪光中的近景肖像，白金色长发、海蓝色眼睛，围着深蓝色围巾。",
     focalPoint: "46% 42%",

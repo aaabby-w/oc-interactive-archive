@@ -13,6 +13,7 @@ export default function Home() {
         characterNameZh={featured.character.displayName.zh}
         characterNameEn={featured.character.displayName.en}
         characterSummary={featured.character.summary.zh}
+        featuredFigure={featured.character.media.featuredFigure}
         characterArtwork={featured.character.media.portrait}
         characterArtworkAlt={featured.character.media.portraitAlt}
       />
