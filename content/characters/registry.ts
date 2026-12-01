@@ -1,5 +1,6 @@
 import type { CharacterRegistryEntry } from "./types";
 import { qining } from "./qining";
+import { youQingyan } from "./you-qingyan";
 
 const character01: CharacterRegistryEntry = {
   character: qining,
@@ -12,17 +13,12 @@ const character01: CharacterRegistryEntry = {
 };
 
 const character02: CharacterRegistryEntry = {
-  character: {
-    slug: "character-02",
-    displayName: { zh: "角色 02", en: "CHARACTER 02" },
-    summary: { zh: "资料尚未公开。", en: "SEALED RECORD" },
-    media: {},
-    modules: {},
-  },
-  isPublished: false,
+  character: youQingyan,
+  aliases: ["character-02"],
+  isPublished: true,
   order: 2,
   featured: false,
-  showInNavigation: false,
+  showInNavigation: true,
   hasResidence: false,
 };
 

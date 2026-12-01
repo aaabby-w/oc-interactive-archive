@@ -77,7 +77,7 @@ export default async function CharacterArchivePage({ params }: CharacterArchiveP
 
       <header className="dossier-hero">
         <div className="dossier-hero-index" aria-hidden="true">
-          <span>SIS</span><i /><span>104</span>
+          <span>NO.</span><i /><span>{String(entry.order).padStart(3, "0")}</span>
         </div>
         <div className="dossier-hero-copy" data-text-reveal>
           <p data-typo="meta">CHARACTER DOSSIER · NO. {String(entry.order).padStart(3, "0")}</p>
