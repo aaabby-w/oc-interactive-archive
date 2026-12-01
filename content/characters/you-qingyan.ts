@@ -1,5 +1,7 @@
 import type { Character } from "./types";
 
+const standingArt = "/images/characters/you-qingyan/standing.webp";
+
 export const youQingyan: Character = {
   slug: "you-qingyan",
   displayName: { zh: "游清晏", en: "YOU QINGYAN" },
@@ -8,7 +10,21 @@ export const youQingyan: Character = {
     zh: "小时候，游清晏骑在知还堂的门槛上，嘴里含一颗松子糖，自称是铺子的看门狗。后来这条看门狗跑得有点远。",
     en: "ZHI HUAN TANG",
   },
-  media: {},
+  visual: { titlePlacement: "right" },
+  media: {
+    portrait: standingArt,
+    portraitAlt: "游清晏留着黑色长发，灰眼睛，手边一颗粉色棒棒糖。",
+    focalPoint: "38% 7%",
+    gallery: [
+      {
+        src: standingArt,
+        alt: "游清晏的全身立绘。她穿宽松的格子衬衫、黑色短上衣和蓝色牛仔裤，一手拿着棒棒糖，一手托着手机。",
+        format: "full",
+        fit: "contain",
+        title: "游清晏 · 日常立绘",
+      },
+    ],
+  },
   profile: {
     callout: "知还堂的门槛",
     quote: "外婆，我回来了。",
@@ -62,5 +78,5 @@ export const youQingyan: Character = {
       },
     ],
   },
-  modules: { archive: true, quotes: true, story: true },
+  modules: { gallery: true, archive: true, quotes: true, story: true },
 };
