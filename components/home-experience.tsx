@@ -7,7 +7,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteCopy } from "@/content/site";
 
-const heroImage = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/hero-conservatory-placeholder.png`;
+const heroImage = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/conservatory.webp`;
 
 type HomeExperienceProps = {
   characterSlug: string;
@@ -38,56 +38,46 @@ export function HomeExperience({
     const container = root.current;
     if (!container) return;
 
-    const reduceMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
     gsap.registerPlugin(ScrollTrigger);
-
-    const context = gsap.context(() => {
-      if (!reduceMotion) {
-        gsap
-          .timeline({
-            scrollTrigger: {
-              trigger: ".art-hero",
-              start: "top top",
-              end: "+=125%",
-              scrub: 0.9,
-              pin: true,
-              anticipatePin: 1,
-            },
-          })
-          .to(".hero-art-image", { scale: 1.3, ease: "none" }, 0)
-          .to(".hero-art-haze", { opacity: 0.24, ease: "none" }, 0)
-          .to(".hero-tunnel span", { scale: 3.4, opacity: 0, stagger: 0.08, ease: "none" }, 0)
-          .to(".hero-title", { scale: 0.78, opacity: 0, filter: "blur(5px)", ease: "none" }, 0.08)
-          .to(".hero-caption", { scale: 0.9, opacity: 0, ease: "none" }, 0.12)
-          .to(".scroll-cue", { opacity: 0, scale: 1.4, ease: "none" }, 0);
-
-        gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
-          gsap.fromTo(
-            element,
-            { y: 80, opacity: 0, clipPath: "inset(0 0 100% 0)" },
-            {
-              y: 0,
-              opacity: 1,
-              clipPath: "inset(0 0 0% 0)",
-              duration: 1.25,
-              ease: "power3.out",
-              scrollTrigger: {
-                trigger: element,
-                start: "top 84%",
-                toggleActions: "play none none reverse",
-              },
-            },
-          );
-        });
-
+    const media = gsap.matchMedia();
+    media.add({
+      desktop: "(min-width: 761px)",
+      compact: "(max-width: 760px)",
+      reduced: "(prefers-reduced-motion: reduce)",
+    }, ({ conditions }) => {
+      if (conditions?.reduced) return;
+      if (conditions?.desktop) {
+        gsap.timeline({
+          scrollTrigger: {
+            trigger: ".art-hero",
+            start: "top top",
+            end: "+=55%",
+            scrub: 0.45,
+            pin: true,
+            anticipatePin: 1,
+          },
+        })
+          .to(".hero-art-image", { scale: 1.13, ease: "none" }, 0)
+          .to(".hero-title", { y: -20, opacity: 0.12, ease: "none" }, 0)
+          .to(".hero-caption, .scroll-cue, .hero-tunnel", { opacity: 0, ease: "none" }, 0);
       }
+
+      gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((element) => {
+        gsap.from(element, {
+          y: conditions?.desktop ? 20 : 10,
+          opacity: 0,
+          duration: 0.58,
+          ease: "power2.out",
+          scrollTrigger: {
+            trigger: element,
+            start: "top 96%",
+            once: true,
+          },
+        });
+      });
     }, container);
 
-    return () => {
-      context.revert();
-    };
+    return () => media.revert();
   }, []);
 
   return (
@@ -100,6 +90,7 @@ export function HomeExperience({
             alt=""
             fill
             sizes="100vw"
+            onLoad={() => root.current?.setAttribute("data-art-ready", "true")}
             priority
           />
           <div className="hero-art-haze" />
@@ -111,7 +102,7 @@ export function HomeExperience({
           <span />
         </div>
 
-        <div className="hero-title" data-cursor-focus>
+        <div className="hero-title">
           <p className="hero-kicker">{siteCopy.home.classification}</p>
           <h1 id="home-title">
             <span className="hero-title-line">{siteCopy.identity.zh}</span>

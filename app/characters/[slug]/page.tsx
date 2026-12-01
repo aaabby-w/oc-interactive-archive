@@ -31,7 +31,7 @@ export default async function CharacterPage({ params }: CharacterPageProps) {
     ? portrait.startsWith("/")
       ? `${basePath}${portrait}`
       : portrait
-    : `${basePath}/images/hero-conservatory-placeholder.png`;
+    : `${basePath}/images/conservatory.webp`;
   const visual = entry.character.visual;
   const heroName = visual?.heroName ?? entry.character.displayName;
   const characterStyle = {

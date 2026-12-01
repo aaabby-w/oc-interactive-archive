@@ -269,7 +269,7 @@ export function CharacterRoomDemo({
         <span className="board-pin board-pin-b" aria-hidden="true" />
         <span className="board-pin board-pin-c" aria-hidden="true" />
         <div className="residence-window">
-          <div className="residence-canvas" ref={mount} data-cursor-focus>
+          <div className="residence-canvas" ref={mount}>
             <span className="residence-canvas-fallback" aria-live="polite">
               <b>居所场景载入中</b><small>RESIDENCE SCENE LOADING</small>
             </span>

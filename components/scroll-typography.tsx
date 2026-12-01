@@ -74,12 +74,11 @@ export function ScrollTypography() {
         if (mode === "body") {
           gsap.fromTo(
             element,
-            { autoAlpha: 0, y: compact ? 14 : 24, clipPath: "inset(0 0 22% 0)" },
+            { autoAlpha: 0, y: compact ? 5 : 9 },
             {
               autoAlpha: 1,
               y: 0,
-              clipPath: "inset(0 0 0% 0)",
-              duration: compact ? 0.72 : 0.9,
+              duration: 0.42,
               ease: "power3.out",
               scrollTrigger,
               onComplete: () => { element.dataset.typoVisible = "true"; },

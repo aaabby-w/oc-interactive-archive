@@ -8,10 +8,10 @@ Motion reveals spatial relationships and controls pacing. It must not compensate
 
 The homepage now includes:
 
-- a pinned opening image whose scale and depth follow natural scrolling;
+- a desktop-only pinned opening image whose scale and depth follow natural scrolling;
 - copy that recedes as the image advances;
 - section reveals and restrained parallax;
-- a damped mouse follower for fine pointers;
+- native pointers with link-local hover feedback;
 - touch and reduced-motion fallbacks.
 
 GSAP and ScrollTrigger are isolated in the homepage client experience and cleaned up on unmount. Native scrolling remains in control.
