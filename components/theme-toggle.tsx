@@ -2,13 +2,11 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Moon, Sun } from "lucide-react";
-import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { siteCopy } from "@/content/site";
 
 export function ThemeToggle() {
-  const pathname = usePathname();
   const mounted = useSyncExternalStore(
     () => () => undefined,
     () => true,
@@ -19,10 +17,7 @@ export function ThemeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
   const isDark = resolvedTheme === "dark";
   const renderedDark = mounted && isDark;
-  const isDossier = /^\/characters\/[^/]+\/archive\/?$/.test(pathname);
-  const actionLabel = isDossier
-    ? (renderedDark ? siteCopy.theme.lightOn : siteCopy.theme.lightOff)
-    : (renderedDark ? siteCopy.theme.toLight : siteCopy.theme.toDark);
+  const actionLabel = renderedDark ? siteCopy.theme.lightOn : siteCopy.theme.lightOff;
 
   useEffect(() => {
     return () => {
@@ -49,7 +44,7 @@ export function ThemeToggle() {
 
   return (
     <Button
-      className={`theme-toggle${isDossier ? " theme-toggle--lamp" : ""}`}
+      className="theme-toggle"
       type="button"
       variant="ghost"
       size="icon"
@@ -61,12 +56,10 @@ export function ThemeToggle() {
       onClick={toggleTheme}
       disabled={!mounted}
     >
-      {isDossier ? (
-        <span className="theme-toggle-label" aria-hidden="true">
-          <strong>{renderedDark ? siteCopy.theme.lightOn : siteCopy.theme.lightOff}</strong>
-          <small>{renderedDark ? siteCopy.theme.lightOnEn : siteCopy.theme.lightOffEn}</small>
-        </span>
-      ) : null}
+      <span className="theme-toggle-label" aria-hidden="true">
+        <strong>{actionLabel}</strong>
+        <small>{renderedDark ? siteCopy.theme.lightOnEn : siteCopy.theme.lightOffEn}</small>
+      </span>
       <span className="theme-toggle-track" aria-hidden="true">
         <Sun className="theme-icon theme-sun" />
         <Moon className="theme-icon theme-moon" />

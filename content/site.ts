@@ -12,8 +12,6 @@ export const siteCopy = {
     { href: "/gallery", zh: "图像", en: "GALLERY" },
   ],
   theme: {
-    toLight: "切换为浅色模式",
-    toDark: "切换为深色模式",
     lightOn: "开灯",
     lightOnEn: "LIGHT ON",
     lightOff: "关灯",

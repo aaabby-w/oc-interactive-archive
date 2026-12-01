@@ -9,8 +9,7 @@ The preferred theme is light: warm mineral white, pale mint, fog blue-gray, and 
 Character dossier routes frame this theme change as a reading-room light. Their
 light state keeps the character's pale surface color and a soft overhead glow;
 their dark state derives a deep ink-blue ground from the same character accent.
-The control says “开灯 / 关灯” on dossier pages while remaining the compact
-sun–moon control elsewhere.
+The shared header labels the sun–moon control “开灯 / 关灯” on every page.
 
 Character profile routes follow the same color logic: character records provide
 the light surface palette, while dark mode derives low-light surfaces from the
