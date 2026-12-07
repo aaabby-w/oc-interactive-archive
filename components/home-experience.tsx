@@ -132,9 +132,9 @@ export function HomeExperience({
         </div>
       </section>
 
-      <section className="story-section character-chapter">
-        <div className="chapter-watermark" aria-hidden="true">
-          01
+      <section className="story-section character-chapter" id="featured-character">
+        <div className="chapter-scenery" aria-hidden="true">
+          <Image src={heroImage} alt="" fill sizes="100vw" />
         </div>
         {featuredFigure ? (
           <FeaturedDepth src={basePath + featuredFigure.src} alt={featuredFigure.alt}
