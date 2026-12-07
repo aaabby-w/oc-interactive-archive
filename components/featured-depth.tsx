@@ -1,7 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import type { CSSProperties, PointerEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
+import { figureTexture, makeFragments } from "./figure-dissolve";
 
 type DepthProps = { src: string; mask?: string; alt: string };
 
@@ -21,13 +22,82 @@ function settle(event: PointerEvent<HTMLDivElement>) {
 }
 
 export function FeaturedDepth({ src, mask, alt }: DepthProps) {
+  const [shown, setShown] = useState({ src, mask, alt });
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const imageRef = useRef<HTMLImageElement>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    const img = imageRef.current;
+    if (!canvas || !img) return;
+    if (shown.src === src && canvas.hidden) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let cancelled = false;
+    let frame = 0;
+    const finish = () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      canvas.hidden = true;
+      img.style.opacity = "";
+      setShown({ src, mask, alt });
+    };
+    if (preference.matches) { finish(); return; }
+    const run = async () => {
+      const [old, next] = await Promise.all([figureTexture(shown.src, shown.mask), figureTexture(src, mask)]);
+      if (cancelled) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) { finish(); return; }
+      const width = canvas.parentElement!.clientWidth;
+      const height = canvas.parentElement!.clientHeight;
+      if (!width || !height) { finish(); return; }
+      let snapshot: HTMLCanvasElement | undefined;
+      if (!canvas.hidden) {
+        snapshot = document.createElement("canvas");
+        snapshot.width = canvas.width;
+        snapshot.height = canvas.height;
+        snapshot.getContext("2d")?.drawImage(canvas, 0, 0);
+      }
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.scale(ratio, ratio);
+      const fit = (texture: HTMLCanvasElement) => {
+        const scale = Math.min(img.clientWidth / texture.width, height / texture.height);
+        const w = texture.width * scale, h = texture.height * scale;
+        return makeFragments(texture, (width - w) / 2, (height - h) / 2, w, h);
+      };
+      const leave = snapshot ? makeFragments(snapshot, 0, 0, width, height) : fit(old);
+      const enter = fit(next);
+      const start = performance.now();
+      const paint = (now: number) => {
+        const t = (now - start) / 840;
+        if (t >= 1) { finish(); return; }
+        ctx.clearRect(0, 0, width, height);
+        leave(ctx, Math.min(1, t / .76), -1);
+        enter(ctx, Math.min(1, (1 - t) / .82), 1);
+        canvas.hidden = false;
+        img.style.opacity = "0";
+        frame = requestAnimationFrame(paint);
+      };
+      paint(start);
+    };
+    void run().catch(() => { if (!cancelled) finish(); });
+    preference.addEventListener("change", finish);
+    return () => {
+      cancelled = true;
+      cancelAnimationFrame(frame);
+      preference.removeEventListener("change", finish);
+    };
+  }, [src, mask, alt, shown]);
+
   return (
     <div className="featured-depth" data-reveal onPointerMove={orient} onPointerDown={orient}
       onPointerLeave={settle} onPointerCancel={settle} onPointerUp={settle}>
-      <div className="featured-depth-orbit" aria-hidden="true" />
+      <div className="featured-depth-orbit" aria-hidden="true"><i /></div>
       <div className="featured-depth-subject">
-        <Image src={src} alt={alt} width={840} height={1140} draggable={false}
-          style={mask ? { "--figure-mask": `url("${mask}")` } as CSSProperties : undefined} />
+        <Image ref={imageRef} src={shown.src} alt={shown.alt} width={840} height={1140} draggable={false}
+          style={shown.mask ? { "--figure-mask": `url("${shown.mask}")` } as CSSProperties : undefined} />
+        <canvas ref={canvasRef} hidden aria-hidden="true" />
       </div>
     </div>
   );

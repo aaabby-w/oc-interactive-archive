@@ -4,7 +4,7 @@ export type BilingualText = {
 };
 
 export type CharacterMedia = {
-  featuredFigure?: { src: string; alt: string; mask?: string };
+  featuredFigure?: { palette?: "mint" | "silver"; src: string; alt: string; mask?: string };
   portrait?: string;
   portraitAlt?: string;
   focalPoint?: `${number}% ${number}%`;

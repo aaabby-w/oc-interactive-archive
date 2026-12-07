@@ -128,7 +128,7 @@ export function HomeExperience({ characters }: { characters: ShowcaseCharacter[]
         </div>
       </section>
 
-      {current && <section className="story-section character-chapter" id="featured-character">
+      {current && <section className="story-section character-chapter" id="featured-character" data-palette={featuredFigure?.palette}>
         <div className="chapter-scenery" aria-hidden="true">
           <Image src={heroImage} alt="" fill sizes="100vw" />
         </div>
