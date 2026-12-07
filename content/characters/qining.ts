@@ -19,6 +19,7 @@ export const qining: Character = {
   media: {
     featuredFigure: {
       palette: "mint",
+      useLandscapePortrait: true,
       src: "/images/characters/qining/qining-full-body.png",
       mask: "/images/characters/qining/figure-mask-v2.png",
       alt: "冬七宁抱着一只白猫，浅金色长发和围巾垂在肩后。",

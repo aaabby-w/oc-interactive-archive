@@ -129,9 +129,12 @@ export function HomeExperience({ characters }: { characters: ShowcaseCharacter[]
       </section>
 
       {current && <section className="story-section character-chapter" id="featured-character" data-palette={featuredFigure?.palette}>
-        <div className="chapter-scenery" aria-hidden="true">
+        <picture className="chapter-scenery" data-portrait={featuredFigure?.useLandscapePortrait} aria-hidden="true">
+          {featuredFigure?.useLandscapePortrait && (
+            <source media="(min-width: 1024px) and (orientation: landscape)" srcSet={featuredArtwork} />
+          )}
           <Image src={heroImage} alt="" fill sizes="100vw" />
-        </div>
+        </picture>
         {featuredFigure ? (
           <FeaturedDepth src={basePath + featuredFigure.src} alt={featuredFigure.alt}
             mask={featuredFigure.mask ? basePath + featuredFigure.mask : undefined} />

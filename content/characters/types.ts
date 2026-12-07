@@ -4,7 +4,7 @@ export type BilingualText = {
 };
 
 export type CharacterMedia = {
-  featuredFigure?: { palette?: "mint" | "silver"; src: string; alt: string; mask?: string };
+  featuredFigure?: { useLandscapePortrait?: boolean; palette?: "mint" | "silver"; src: string; alt: string; mask?: string };
   portrait?: string;
   portraitAlt?: string;
   focalPoint?: `${number}% ${number}%`;

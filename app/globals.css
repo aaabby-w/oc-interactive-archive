@@ -3180,6 +3180,17 @@ html.theme-changing .theme-icon {
   filter: grayscale(1);
 }
 
+@media (min-width: 1024px) and (orientation: landscape) {
+  .chapter-scenery[data-portrait="true"] {
+    mask-image: linear-gradient(100deg, #000 18%, #000e 48%, #0009 75%, #0004);
+  }
+
+  .chapter-scenery[data-portrait="true"] img {
+    object-position: 46% 42%;
+    filter: saturate(.75);
+  }
+}
+
 .character-chapter::after {
   position: absolute;
   inset: 0;
