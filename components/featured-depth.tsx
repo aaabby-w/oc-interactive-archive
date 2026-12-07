@@ -24,6 +24,7 @@ function settle(event: PointerEvent<HTMLDivElement>) {
 
 export function FeaturedDepth({ src, mask, alt }: DepthProps) {
   const [shown, setShown] = useState({ src, mask, alt });
+  const pendingHandoff = useRef<string | null>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const imageRef = useRef<HTMLImageElement>(null);
 
@@ -35,11 +36,25 @@ export function FeaturedDepth({ src, mask, alt }: DepthProps) {
     const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
     let cancelled = false;
     let frame = 0;
+    // Keep the fully assembled canvas visible until React has committed the
+    // destination image and that exact DOM image is ready to paint.
+    if (pendingHandoff.current === src && shown.src === src) {
+      const reveal = () => {
+        if (cancelled) return;
+        frame = requestAnimationFrame(() => {
+          img.style.opacity = "";
+          canvas.hidden = true;
+          pendingHandoff.current = null;
+        });
+      };
+      void img.decode().then(reveal, reveal);
+      return () => { cancelled = true; cancelAnimationFrame(frame); };
+    }
+    pendingHandoff.current = null;
     const finish = () => {
       cancelled = true;
       cancelAnimationFrame(frame);
-      canvas.hidden = true;
-      img.style.opacity = "";
+      pendingHandoff.current = canvas.hidden ? null : src;
       setShown({ src, mask, alt });
     };
     if (preference.matches) { finish(); return; }
@@ -71,14 +86,14 @@ export function FeaturedDepth({ src, mask, alt }: DepthProps) {
       const enter = fit(next);
       const start = performance.now();
       const paint = (now: number) => {
-        const t = (now - start) / 840;
-        if (t >= 1) { finish(); return; }
+        const t = Math.min(1, (now - start) / 1500);
         ctx.clearRect(0, 0, width, height);
         leave(ctx, Math.min(1, t / .76), -1);
         enter(ctx, Math.min(1, (1 - t) / .82), 1);
         canvas.hidden = false;
         img.style.opacity = "0";
-        frame = requestAnimationFrame(paint);
+        if (t === 1) finish();
+        else frame = requestAnimationFrame(paint);
       };
       paint(start);
     };

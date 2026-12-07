@@ -3326,7 +3326,8 @@ html.theme-changing .theme-icon {
 
 .chapter-en {
   margin: -.08em 0 32px .85em;
-  font: italic clamp(30px, 3.1vw, 52px)/1.1 var(--font-display-latin);
+  padding-block: .06em .16em;
+  font: italic clamp(30px, 3.1vw, 52px)/1.28 var(--font-display-latin);
   letter-spacing: .015em;
   color: var(--figure-signature);
   text-transform: lowercase;
