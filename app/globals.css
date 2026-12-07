@@ -3210,8 +3210,18 @@ html.theme-changing .theme-icon {
 }
 
 @media (min-width: 1024px) and (orientation: landscape) {
+  .character-chapter {
+    padding-inline-end: clamp(28px, 4vw, 80px);
+  }
+
+  .character-chapter .chapter-copy {
+    justify-self: end;
+    width: min(100%, 26vw);
+  }
+
   .chapter-scenery[data-portrait="true"] {
-    mask-image: linear-gradient(100deg, #000 18%, #000e 48%, #0009 75%, #0004);
+    inset-inline-end: 28%;
+    mask-image: linear-gradient(90deg, #000 58%, #000e 78%, transparent);
   }
 
   .chapter-scenery[data-portrait="true"] img {
