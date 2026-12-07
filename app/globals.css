@@ -3076,16 +3076,16 @@ html.theme-changing .theme-icon {
   padding: clamp(48px, 7svh, 90px) clamp(28px, 9vw, 150px);
   isolation: isolate;
   scroll-margin-top: 80px;
-  background: radial-gradient(ellipse at 35% 48%, #c4d3d2, transparent 60%),
-    linear-gradient(108deg, #e1e7e3, #f4f0e7 73%, #e7ded0);
-  --figure-signature: #805631;
+  background: radial-gradient(ellipse at 35% 48%, #c6e0df, transparent 60%),
+    linear-gradient(108deg, #dceaf0, #f5f6f2 73%, #e5f1ec);
+  --figure-signature: #346c65;
   --scene-opacity: .36;
 }
 
 [data-theme="dark"] .character-chapter {
-  background: radial-gradient(ellipse at 34% 52%, #34434a, transparent 56%),
-    linear-gradient(108deg, #111d24, #151b20 67%, #352a24);
-  --figure-signature: #d6aa7d;
+  background: radial-gradient(ellipse at 34% 52%, #324b56, transparent 56%),
+    linear-gradient(108deg, #101b22, #151c20 67%, #1b2d2d);
+  --figure-signature: #a4dacc;
   --scene-opacity: .27;
 }
 
