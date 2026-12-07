@@ -3124,13 +3124,35 @@ html.theme-changing .theme-icon {
 }
 .featured-depth-orbit i {
   position: absolute;
-  width: 10px;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--orbit-core, white) 0 22%, #fff 32%, var(--orbit-rim, silver) 65%, transparent 74%);
-  box-shadow: 0 0 7px var(--orbit-rim, silver);
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  color: var(--figure-signature);
+  filter: drop-shadow(0 0 2px var(--orbit-rim));
+  offset-rotate: 0deg;
   offset-path: ellipse(50% 50% at 50% 50%);
   offset-distance: 87%;
+}
+.featured-depth-orbit i svg {
+  width: 22px;
+  height: 22px;
+}
+[data-palette="silver"] .featured-depth-orbit i svg { display: none; }
+[data-palette="silver"] .featured-depth-orbit i::before {
+  content: "";
+  width: 18px;
+  height: 27px;
+  background: conic-gradient(from 45deg, #eff2f5, #77818e, #f4f6f7, #89929e, #eff2f5);
+  clip-path: polygon(50% 0, 61% 40%, 100% 50%, 61% 60%, 50% 100%, 39% 60%, 0 50%, 39% 40%);
+}
+[data-palette="silver"] .featured-depth-orbit i::after {
+  content: "";
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background: var(--orbit-core);
+  transform: rotate(45deg);
 }
 @media (prefers-reduced-motion: no-preference) {
   .featured-depth-orbit i { animation: archive-orbit 18s linear infinite; }

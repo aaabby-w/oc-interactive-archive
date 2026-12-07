@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Snowflake } from "lucide-react";
 import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
 import { figureTexture, makeFragments } from "./figure-dissolve";
 
@@ -93,7 +94,9 @@ export function FeaturedDepth({ src, mask, alt }: DepthProps) {
   return (
     <div className="featured-depth" data-reveal onPointerMove={orient} onPointerDown={orient}
       onPointerLeave={settle} onPointerCancel={settle} onPointerUp={settle}>
-      <div className="featured-depth-orbit" aria-hidden="true"><i /></div>
+      <div className="featured-depth-orbit" aria-hidden="true">
+        <i><Snowflake strokeWidth={1.8} /></i>
+      </div>
       <div className="featured-depth-subject">
         <Image ref={imageRef} src={shown.src} alt={shown.alt} width={840} height={1140} draggable={false}
           style={shown.mask ? { "--figure-mask": `url("${shown.mask}")` } as CSSProperties : undefined} />
