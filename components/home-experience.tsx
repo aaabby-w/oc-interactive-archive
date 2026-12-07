@@ -158,8 +158,8 @@ export function HomeExperience({ characters }: { characters: ShowcaseCharacter[]
               ))}
             </div>
           )}
-          <h2>{characterNameZh}</h2>
-          <p className="chapter-en">{characterNameEn}</p>
+          <h2 key={characterSlug}>{characterNameZh}</h2>
+          <p key={characterNameEn} className="chapter-en">{characterNameEn}</p>
           <p>{characterSummary}</p>
           <Link className="text-link" href={`/characters/${characterSlug}`}>
             {siteCopy.common.openRecord}<span aria-hidden="true">↗</span>

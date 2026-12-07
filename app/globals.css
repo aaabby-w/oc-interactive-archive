@@ -3255,6 +3255,42 @@ html.theme-changing .theme-icon {
   text-transform: lowercase;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .chapter-copy h2,
+  .dossier-chapter[open] > summary .dossier-chapter-title strong {
+    animation: archive-text-focus 420ms cubic-bezier(.2,.7,.2,1) both;
+  }
+
+  @supports (background-clip: text) {
+    .chapter-en {
+      width: fit-content;
+      padding-inline-end: .12em;
+      background-image: linear-gradient(105deg, var(--figure-signature) 42%,
+        color-mix(in srgb, var(--figure-signature) 32%, #d7f3ff) 50%,
+        var(--figure-signature) 58%);
+      background-size: 300% 100%;
+      background-position: 0% center;
+      background-clip: text;
+      color: transparent;
+      animation: archive-signature-light 780ms 100ms ease-in-out both;
+    }
+  }
+}
+
+@keyframes archive-text-focus {
+  from { opacity: .55; filter: blur(3px); transform: translateY(.09em); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+
+@keyframes archive-signature-light {
+  from { background-position: 100% center; }
+  to { background-position: 0% center; }
+}
+
+@media (forced-colors: active) {
+  .chapter-en { color: CanvasText; background: none; animation: none; }
+}
+
 .chapter-en::first-letter { text-transform: uppercase; }
 
 .character-chapter .chapter-copy > p:not([class]) {
