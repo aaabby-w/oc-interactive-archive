@@ -5,18 +5,18 @@
 
 :root {
   color-scheme: light;
-  --ink: #eef1e9;
-  --ink-soft: #e2e8df;
-  --bone: #27322f;
-  --mist: #58635e;
-  --ember: #6e9988;
-  --hairline: rgba(39, 50, 47, 0.18);
+  --ink: #f4f5f6;
+  --ink-soft: #e8ebee;
+  --bone: #293039;
+  --mist: #59616c;
+  --ember: #517e83;
+  --hairline: rgba(43, 51, 63, 0.18);
   --ember-line: rgba(91, 137, 119, 0.45);
-  --surface: rgba(245, 247, 240, 0.76);
-  --header-bg: rgba(238, 241, 233, 0.78);
+  --surface: rgba(246, 247, 248, 0.76);
+  --header-bg: rgba(244, 245, 246, 0.78);
   --hero-text: #24322d;
   --hero-outline: rgba(36, 50, 45, 0.52);
-  --hero-overlay: linear-gradient(90deg, rgba(239, 242, 235, 0.78) 0%, rgba(239, 242, 235, 0.38) 35%, rgba(239, 242, 235, 0.06) 66%, rgba(239, 242, 235, 0.14) 100%);
+  --hero-overlay: linear-gradient(90deg, rgba(244, 246, 248, 0.78) 0%, rgba(244, 246, 248, 0.38) 35%, rgba(244, 246, 248, 0.06) 66%, rgba(244, 246, 248, 0.14) 100%);
   --hero-filter: saturate(0.82) contrast(0.94) brightness(1.02);
   /* Noto Serif SC is bundled with the site; system faces remain fallbacks only. */
   --font-display: "Noto Serif SC", "Songti SC", "STSong", "STFangsong", serif;
@@ -26,18 +26,18 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --ink: #0d1210;
-  --ink-soft: #151c19;
-  --bone: #e8ebe3;
-  --mist: #a6afa8;
-  --ember: #8bb6a5;
-  --hairline: rgba(232, 235, 227, 0.18);
+  --ink: #191d24;
+  --ink-soft: #232831;
+  --bone: #eef0f3;
+  --mist: #b3bac4;
+  --ember: #a0c6cf;
+  --hairline: rgba(231, 235, 241, 0.18);
   --ember-line: rgba(139, 182, 165, 0.46);
-  --surface: rgba(13, 18, 16, 0.76);
-  --header-bg: rgba(13, 18, 16, 0.76);
+  --surface: rgba(25, 29, 36, 0.76);
+  --header-bg: rgba(25, 29, 36, 0.76);
   --hero-text: #f1f2ea;
   --hero-outline: rgba(241, 242, 234, 0.55);
-  --hero-overlay: linear-gradient(90deg, rgba(8, 14, 12, 0.8) 0%, rgba(8, 14, 12, 0.48) 38%, rgba(8, 14, 12, 0.2) 70%, rgba(8, 14, 12, 0.35) 100%);
+  --hero-overlay: linear-gradient(90deg, rgba(18, 21, 29, 0.8) 0%, rgba(18, 21, 29, 0.48) 38%, rgba(18, 21, 29, 0.2) 70%, rgba(18, 21, 29, 0.35) 100%);
   --hero-filter: saturate(0.68) contrast(1.08) brightness(0.52);
 }
 
@@ -1615,8 +1615,8 @@ html.theme-changing .theme-icon {
 }
 
 [data-theme="dark"] .dossier-page {
-  --dossier-ground: color-mix(in srgb, #091013 84%, var(--character-accent));
-  --dossier-soft: color-mix(in srgb, #101a1d 78%, var(--character-accent));
+  --dossier-ground: color-mix(in srgb, #171c24 84%, var(--character-accent));
+  --dossier-soft: color-mix(in srgb, #252c35 78%, var(--character-accent));
   --dossier-lamp-glow: radial-gradient(circle at 19% 3%, color-mix(in srgb, var(--character-accent) 18%, transparent), transparent 30rem);
 }
 
@@ -2111,7 +2111,7 @@ html.theme-changing .theme-icon {
 }
 
 .residence-canvas canvas:focus-visible {
-  outline: 2px solid #6e9988;
+  outline: 2px solid #517e83;
   outline-offset: -4px;
 }
 
@@ -2173,7 +2173,7 @@ html.theme-changing .theme-icon {
 
 .residence-camera-controls button:last-child { border-right: 0; }
 .residence-camera-controls button:hover,
-.residence-camera-controls button:focus-visible { background: #6e9988; color: #fffaf0; outline: none; }
+.residence-camera-controls button:focus-visible { background: #517e83; color: #fffaf0; outline: none; }
 .residence-camera-controls button:active { background: #557d6e; }
 .residence-camera-controls svg { width: 17px; height: 17px; stroke-width: 1.6; }
 
@@ -2225,7 +2225,7 @@ html.theme-changing .theme-icon {
   display: block;
   width: 5px;
   height: 5px;
-  background: #6e9988;
+  background: #517e83;
 }
 
 .residence-weather-badge i:nth-child(2) { opacity: 0.55; }
@@ -2307,7 +2307,7 @@ html.theme-changing .theme-icon {
 .music-bars i {
   width: 2px;
   height: 8px;
-  background: #6e9988;
+  background: #517e83;
   transform-origin: bottom;
 }
 
@@ -2443,7 +2443,7 @@ html.theme-changing .theme-icon {
 
 .residence-greet:hover,
 .residence-greet:focus-visible {
-  background: #6e9988;
+  background: #517e83;
   color: #fffaf0;
   transform: translate(-2px, -2px);
 }
@@ -2964,7 +2964,7 @@ html.theme-changing .theme-icon {
   margin-left: 0.06em;
   font-size: clamp(52px, 8.4vw, 136px);
   letter-spacing: 0.1em;
-  text-shadow: 0 2px 28px rgba(245, 247, 240, 0.24);
+  text-shadow: 0 2px 28px rgba(246, 247, 248, 0.24);
 }
 
 .hero-title h1 strong {
@@ -3076,15 +3076,15 @@ html.theme-changing .theme-icon {
   padding: clamp(48px, 7svh, 90px) clamp(28px, 9vw, 150px);
   isolation: isolate;
   scroll-margin-top: 80px;
-  background: radial-gradient(ellipse at 35% 48%, #c6e0df, transparent 60%),
-    linear-gradient(108deg, #dceaf0, #f5f6f2 73%, #e5f1ec);
+  background: radial-gradient(ellipse at 35% 48%, #d4e1eb, transparent 60%),
+    linear-gradient(108deg, #dceaf0, #f7f7f6 73%, #e9edf0);
   --figure-signature: #346c65;
   --scene-opacity: .36;
 }
 
 [data-theme="dark"] .character-chapter {
-  background: radial-gradient(ellipse at 34% 52%, #324b56, transparent 56%),
-    linear-gradient(108deg, #101b22, #151c20 67%, #1b2d2d);
+  background: radial-gradient(ellipse at 34% 52%, #3d4957, transparent 56%),
+    linear-gradient(108deg, #101b22, #151c20 67%, #222830);
   --figure-signature: #a4dacc;
   --scene-opacity: .27;
 }
@@ -3129,7 +3129,7 @@ html.theme-changing .theme-icon {
   border: 1px solid var(--hairline);
   border-radius: 50%;
   background: radial-gradient(ellipse, color-mix(in srgb, var(--mist) 11%, transparent), transparent 70%);
-  transform: rotate(-18deg) translate(calc(-4px * var(--dx)), calc(-3px * var(--dy)));
+  transform: rotate(-18deg) translate(calc(-10px * var(--dx)), calc(-7px * var(--dy)));
   transition: transform 220ms ease-out;
 }
 
@@ -3138,8 +3138,8 @@ html.theme-changing .theme-icon {
   inset: 0;
   display: grid;
   place-items: center;
-  filter: drop-shadow(calc(3px - 19px * var(--dx)) calc(12px - 13px * var(--dy)) 6px rgb(32 43 45 / 28%));
-  transform: perspective(1000px) rotateY(calc(4deg * var(--dx))) rotateX(calc(-3deg * var(--dy))) translate(calc(5px * var(--dx)), calc(3px * var(--dy)));
+  filter: drop-shadow(calc(3px - 39px * var(--dx)) calc(12px - 25px * var(--dy)) 6px rgb(32 43 45 / 28%));
+  transform: perspective(1000px) rotateY(calc(10deg * var(--dx))) rotateX(calc(-7deg * var(--dy))) translate(calc(15px * var(--dx)), calc(9px * var(--dy)));
   transition: transform 200ms ease-out, filter 220ms ease-out;
 }
 
@@ -3222,21 +3222,29 @@ html.theme-changing .theme-icon {
   line-height: 1.14;
 }
 
-.chapter-copy .section-index {
+.character-switcher {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 20px;
-  color: var(--mist);
-  font-size: 10px;
-  letter-spacing: .18em;
+  gap: 18px;
+  margin-bottom: 22px;
 }
 
-.chapter-copy .section-index::before {
-  content: "";
-  width: 28px;
-  height: 1px;
-  background: var(--figure-signature);
+.character-switcher button {
+  min-height: 44px;
+  padding: 0 3px;
+  color: var(--mist);
+  border-bottom: 2px solid transparent;
+  font: 14px var(--font-display);
+  cursor: pointer;
+}
+
+.character-switcher button[aria-pressed="true"] {
+  color: var(--bone);
+  border-color: var(--figure-signature);
+}
+
+.character-switcher button:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: 2px;
 }
 
 .chapter-en {

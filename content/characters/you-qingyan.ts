@@ -12,6 +12,11 @@ export const youQingyan: Character = {
   },
   visual: { titlePlacement: "right" },
   media: {
+    featuredFigure: {
+      src: standingArt,
+      mask: "/images/characters/you-qingyan/figure-mask.png",
+      alt: "游清晏穿着格子衬衫和牛仔裤，手里拿着粉色棒棒糖。",
+    },
     portrait: standingArt,
     portraitAlt: "游清晏留着黑色长发，灰眼睛，手边一颗粉色棒棒糖。",
     focalPoint: "38% 7%",

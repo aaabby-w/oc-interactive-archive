@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useLayoutEffect, useRef } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { FeaturedDepth } from "./featured-depth";
@@ -11,7 +11,7 @@ import { siteCopy } from "@/content/site";
 
 const heroImage = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/conservatory.webp`;
 
-type HomeExperienceProps = {
+type ShowcaseCharacter = {
   characterSlug: string;
   characterNameZh: string;
   characterNameEn?: string;
@@ -21,15 +21,11 @@ type HomeExperienceProps = {
   characterArtworkAlt?: string;
 };
 
-export function HomeExperience({
-  characterSlug,
-  characterNameZh,
-  characterNameEn,
-  characterSummary,
-  featuredFigure,
-  characterArtwork,
-  characterArtworkAlt,
-}: HomeExperienceProps) {
+export function HomeExperience({ characters }: { characters: ShowcaseCharacter[] }) {
+  const [selected, setSelected] = useState(0);
+  const current = characters[selected];
+  const { characterSlug, characterNameZh, characterNameEn, characterSummary,
+    featuredFigure, characterArtwork, characterArtworkAlt } = current ?? {};
   const root = useRef<HTMLDivElement>(null);
   const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
   const featuredArtwork = characterArtwork
@@ -132,7 +128,7 @@ export function HomeExperience({
         </div>
       </section>
 
-      <section className="story-section character-chapter" id="featured-character">
+      {current && <section className="story-section character-chapter" id="featured-character">
         <div className="chapter-scenery" aria-hidden="true">
           <Image src={heroImage} alt="" fill sizes="100vw" />
         </div>
@@ -152,7 +148,16 @@ export function HomeExperience({
         </div>
         )}
         <div className="chapter-copy" data-reveal>
-          <p className="section-index">01 / FEATURED CHARACTER</p>
+          {characters.length > 1 && (
+            <div className="character-switcher" role="group" aria-label="切换展示角色">
+              {characters.map((entry, index) => (
+                <button key={entry.characterSlug} type="button" aria-pressed={index === selected}
+                  onClick={() => setSelected(index)}>
+                  {entry.characterNameZh}
+                </button>
+              ))}
+            </div>
+          )}
           <h2>{characterNameZh}</h2>
           <p className="chapter-en">{characterNameEn}</p>
           <p>{characterSummary}</p>
@@ -160,7 +165,7 @@ export function HomeExperience({
             {siteCopy.common.openRecord}<span aria-hidden="true">↗</span>
           </Link>
         </div>
-      </section>
+      </section>}
 
       <section className="story-section world-chapter">
         <div className="world-orbit" aria-hidden="true">
