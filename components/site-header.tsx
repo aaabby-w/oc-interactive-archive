@@ -11,7 +11,11 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <Link className="site-identity" href="/" aria-label={siteCopy.identity.zh}>
-        <span className="identity-mark" aria-hidden="true"><span /></span>
+        <span className="identity-mark" aria-hidden="true">
+          <span className="identity-ring identity-ring-outer" />
+          <span className="identity-ring identity-ring-middle" />
+          <span className="identity-ring identity-ring-inner" />
+        </span>
         <span className="identity-type">
           <span>{siteCopy.identity.zh}</span>
           <small>{siteCopy.identity.en}</small>

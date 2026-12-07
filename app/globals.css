@@ -187,32 +187,61 @@ a {
   width: 38px;
   height: 38px;
   place-items: center;
-  border: 1px solid var(--hairline);
-  border-radius: 50%;
+  perspective: 140px;
+  transform-style: preserve-3d;
 }
 
-.identity-mark::before,
-.identity-mark::after {
+.identity-ring {
   position: absolute;
-  width: 46px;
-  height: 14px;
-  content: "";
-  border: 1px solid rgba(233, 225, 210, 0.58);
+  width: var(--diameter);
+  aspect-ratio: 1;
+  border: 1px solid;
   border-radius: 50%;
+  transform: rotateZ(var(--axis)) rotateY(var(--tilt));
+}
+
+.identity-ring-outer {
+  --diameter: 118%;
+  --axis: -78deg;
+  --tilt: 67deg;
+  --turn: 360deg;
+  --period: 19s;
+  color: color-mix(in srgb, currentColor 56%, transparent);
+}
+
+.identity-ring-middle {
+  --diameter: 106%;
+  --axis: 14deg;
+  --tilt: 69deg;
+  --turn: -360deg;
+  --period: 13s;
+  color: var(--ember);
+}
+
+.identity-ring-inner {
+  --diameter: 88%;
+  --axis: -37deg;
+  --tilt: 26deg;
+  --turn: 360deg;
+  --period: 23s;
+  color: color-mix(in srgb, currentColor 45%, transparent);
 }
 
 .identity-mark::after {
-  width: 14px;
-  height: 46px;
-  border-color: var(--ember-line);
-}
-
-.identity-mark span {
+  content: "";
   width: 4px;
   height: 4px;
   border-radius: 50%;
   background: var(--ember);
-  box-shadow: 0 0 12px rgba(183, 91, 42, 0.8);
+  box-shadow: 0 0 6px var(--ember-line);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .identity-ring { animation: identity-orbit var(--period) linear infinite; }
+}
+
+@keyframes identity-orbit {
+  to { transform: rotateZ(var(--axis)) rotateY(calc(var(--tilt) + var(--turn))); }
 }
 
 .identity-type {
@@ -3940,8 +3969,6 @@ html.theme-changing .theme-icon {
 
   .site-identity { gap: 10px; min-width: 0; }
   .identity-mark { width: 32px; height: 32px; flex: 0 0 32px; }
-  .identity-mark::before { width: 38px; height: 12px; }
-  .identity-mark::after { width: 12px; height: 38px; }
   .identity-type { font-size: 14px; }
   .identity-type small { font-size: 7px; letter-spacing: 0.19em; }
   .header-actions { gap: 8px; }
@@ -4779,8 +4806,6 @@ html.theme-changing .theme-icon {
   }
   .site-identity { gap: 8px; }
   .identity-mark { width: 28px; height: 28px; flex-basis: 28px; }
-  .identity-mark::before { width: 34px; height: 10px; }
-  .identity-mark::after { width: 10px; height: 34px; }
   .identity-type > span { font-size: 13px; }
   .identity-type small { display: none; }
   .site-nav {
